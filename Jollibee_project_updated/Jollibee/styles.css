@@ -1,0 +1,621 @@
+:root{
+  --jb-red: #e31b23; /* brand-like red */
+  --jb-yellow: #ffd23f;
+  --text: #222;
+  --muted: #666;
+  --container: 1100px;
+  --gap: 1.25rem;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Reset + container */
+*{box-sizing:border-box}
+html,body{
+    margin:0;
+    padding:0;
+    color:var(--text);
+    background:#fff;
+    height:100%
+}
+
+body{
+    display:flex;
+    flex-direction:column;
+    min-height:100vh
+}
+
+main {
+    flex: 1;
+}
+
+.container{
+    max-width:var(--container);
+    margin:0 auto;
+    padding:1rem
+}
+
+/* Topbar */
+.topbar{background:#f8f8f8;
+        border-bottom:1px solid #eee;
+        font-size:0.95rem
+    }
+    
+.topbar a{color:var(--muted);text-decoration:none;margin-left:1rem}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;padding:0.5rem 1rem}
+.topbar .cta{background:var(--jb-red);color:#fff;padding:0.4rem 0.8rem;border-radius:20px;text-decoration:none}
+
+/* Header */
+.site-header{
+  background:#d6001c; /* Jollibee red */
+  position:sticky;
+  top:0;
+  z-index:40;
+  border-bottom:1px solid #b00016;
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:0.8rem 1rem}
+.brand img{height:46px}
+.main-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1rem;align-items:center}
+.main-nav a{
+  color:#fff; /* white text */
+  text-decoration:none;
+  padding:0.5rem;
+  font-size:1.05rem;
+  font-weight:600;
+  transition:color 0.3s ease;
+}
+.main-nav a:hover{color:var(--jb-yellow)}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:0.5rem}
+.btn{border:1px solid transparent;padding:0.5rem 0.9rem;border-radius:8px;cursor:pointer;text-decoration:none}
+.btn.ghost {
+  background: transparent;
+  border: 1px solid var(--jb-red);
+  color: var(--jb-red);   /* ✅ red text */
+  color: white;
+}
+
+.btn.big.ghost:hover{
+    color: white;
+}
+
+.btn.ghost:hover {
+  background: var(--jb-red);
+  color: #fff;            /* ✅ white text on hover */
+}
+
+.btn.primary{background:#fff;color:#d6001c;font-weight:600}
+.btn.big{padding:0.9rem 1.2rem;border-radius:10px;color: black;}
+.btn.small{padding:0.35rem 0.6rem;font-size:0.95rem}
+
+/* dropdown */
+.has-dropdown{position:relative}
+.dropdown{
+  position:absolute;
+  left:0;
+  top:calc(100% + 6px);
+  background:#d6001c; /* red dropdown */
+  border:1px solid #b00016;
+  padding:0.6rem;
+  border-radius:8px;
+  display:none;
+  box-shadow:0 6px 18px rgba(0,0,0,.08);
+  min-width:220px
+}
+.has-dropdown:focus-within .dropdown, .has-dropdown:hover .dropdown{display:block}
+.dropdown ul{list-style:none;margin:0;padding:0}
+.dropdown li a{
+  display:block;
+  padding:0.45rem 0.6rem;
+  color:#fff; /* white text */
+  text-decoration:none
+}
+.dropdown li a:hover{
+  background:#b00016; /* darker red hover */
+}
+
+/* hamburger */
+.hamburger{display:none;background:transparent;border:0;font-size:20px;color:#fff}
+
+/* Hero */
+.hero {
+  position: relative;
+  padding: 3rem 1rem;
+  color: #222;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;        /* centers block itself */
+  text-align: center;    /* centers the text inside */
+}
+
+.hero img {
+  width: 100%;
+  height: auto; /* keeps aspect ratio */
+  object-fit: cover; /* crops nicely if inside container */
+  display: block;
+}
+
+
+
+.hero h1{font-size:2.4rem;margin:0; color: black;}
+.hero p{max-width:650px;color:rgba(0, 0, 0, 0.877)}
+
+/* Menu Page Styles */
+.menu-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  background: #fff; /* White background for readability */
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.menu-section h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #d71921; /* Jollibee red */
+}
+
+.menu-category {
+  margin-bottom: 40px;
+}
+
+.menu-category h2 {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 5px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 20px;
+}
+
+.menu-item img {
+  width: 120px;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.menu-item h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #222;
+}
+
+.menu-item p {
+  margin: 5px 0 0;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+/* Menu page */
+.category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+.category-tabs a {
+  background: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #b50000;
+  transition: 0.3s;
+}
+.category-tabs a:hover {
+  background: #ffe6e6;
+}
+
+.menu-section {
+  margin: 2rem 0;
+}
+.menu-section h2 {
+  margin-bottom: 1rem;
+  font-size: 1.6rem;
+  color: #fff;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  text-align: center;
+  padding-bottom: 1rem;
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  display: block;
+}
+
+.card.large-image img {
+  height: 250px;
+}
+
+.card h3 {
+  margin: 0.75rem 0 0.25rem;
+  font-size: 1.2rem;
+  color: #b50000;
+}
+
+.card p {
+  margin: 0;
+  color: #444;
+  font-size: 0.95rem;
+}
+
+
+/* Menu categories */
+.menu-categories{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:-40px;z-index:3;position:relative}
+.menu-categories .cat{background:#fff;padding:1rem;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.06);display:flex;flex-direction:column;align-items:center;gap:0.6rem;text-align:center}
+.menu-categories img{width:76px;height:76px;object-fit:contain}
+
+/* Menu grid */
+.menu-grid{padding:2rem 1rem}
+.menu-grid h2{margin:0 0 1rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.menu-item{background:#fff;border-radius:12px;padding:0.7rem;box-shadow:0 6px 18px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:0.6rem}
+.menu-item img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+.item-actions{display:flex;justify-content:space-between;align-items:center}
+
+
+/* Footer */
+.site-footer{background:#111;color:#fff;padding:2rem 0;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1fr 200px 160px;gap:1.25rem}
+.site-footer a{color:#fff;text-decoration:none}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);margin-top:1rem;padding:0.8rem 0;text-align:center;font-size:0.85rem;color:#ccc;}
+
+/* Responsive */
+@media (max-width:900px){
+  .menu-categories{grid-template-columns:repeat(2,1fr)}
+  .main-nav{display:none}
+  .hamburger{display:block}
+  .hero h1{font-size:1.6rem}
+}
+@media (max-width:560px){
+  .menu-categories{grid-template-columns:repeat(1,1fr)}
+  .footer-grid{grid-template-columns:1fr}
+}
+
+
+/* Global text size adjustments */
+body {
+  font-size: 16px; /* base size */
+  line-height: 1.5;
+}
+
+.topbar {
+  font-size: 0.9rem; /* slightly smaller */
+}
+
+.main-nav a {
+  font-size: 0.95rem; /* menu links */
+}
+
+.dropdown li a {
+  font-size: 0.9rem;
+}
+
+.hero h1 {
+  font-size: 2.2rem; /* slightly smaller */
+}
+
+.hero p {
+  font-size: 1rem;
+}
+
+.menu-grid h2 {
+  font-size: 1.3rem;
+}
+
+.menu-item {
+  font-size: 0.95rem;
+}
+
+.site-footer {
+  font-size: 0.9rem;
+}
+
+.hero .location-search input {
+  padding: 0.6rem;
+  width: calc(100% - 14rem);
+  margin-right: 0.5rem;
+}
+.hero .location-search button {
+  margin-right: 0.5rem;
+}
+
+.rewards-overview {
+  padding: 3rem 0;
+}
+.rewards-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* ✅ force 3 columns */
+  gap: 1.5rem;                            /* spacing between boxes */
+  max-width: 900px;                       /* keep a nice width */
+  margin: 2rem auto;                      /* center grid */
+  padding: 0;
+}
+
+.rewards-list li {
+  background: #fff;
+  padding: 1.2rem;
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  font-weight: 500;
+}
+
+
+.franchise-info form input,
+.franchise-info form textarea {
+  width: 100%;
+  padding: 0.6rem;
+  margin: 0.5rem 0;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+.catering-info .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.catering-info .menu-item {
+  padding: 1rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  text-align: center;
+}
+
+
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center; /* ✅ centers menu items in the navbar */
+  flex: 1; /* make nav fill available space */
+}
+
+.main-nav a {
+  display: flex;             /* ✅ ensures text is centered inside each link */
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+
+/* 🔴 Navbar links */
+.navbar a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 15px;
+  transition: color 0.3s ease;
+}
+
+/* ✅ Pseudo-class :hover */
+.navbar a:hover {
+  color: #FFD700; /* gold when hovered */
+}
+
+/* ✅ Keep Change Region white */
+.navbar .change-region {
+  color: white !important;
+}
+
+/* 🔴 Buttons */
+button, .btn {
+  background: red;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* ✅ Pseudo-class :hover */
+button:hover, .btn:hover {
+  background: #cc0000;
+  color: white;
+}
+
+/* ✅ Pseudo-class :active */
+button:active, .btn:active {
+  transform: scale(0.95); /* slight shrink on click */
+}
+
+/* 🔴 Hero Section Text */
+.hero-text h1 {
+  font-size: 3rem;
+  color: #000;
+  position: relative;
+}
+
+/* ✅ Pseudo-element ::after (underline accent) */
+.hero-text h1::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: red;
+  margin-top: 10px;
+  border-radius: 2px;
+}
+
+/* 🔴 Hero Section Subtext */
+.hero-text p {
+  font-size: 1.2rem;
+  color: #444;
+  margin-top: 10px;
+  position: relative;
+}
+
+/* ✅ Pseudo-element ::before (decorative star) */
+.hero-text p::before {
+  content: "⭐ ";
+  color: gold;
+}
+
+
+/* Force Change Region text to white */
+.header-actions .has-dropdown > a {
+  color: #fff !important;     /* white text */
+  font-weight: 600;           /* make it bolder */
+}
+
+/* Hover effect (optional) */
+.header-actions .has-dropdown > a:hover {
+  color: #ffd23f !important;  /* yellow on hover */
+}
+
+
+/* ------------------------- */
+/* Enhancements & Fixes      */
+/* ------------------------- */
+
+/* Navbar text centered */
+.main-nav ul {
+  justify-content: center;
+}
+
+/* View Menu button: make text red */
+.btn.primary {
+  background: #fff;
+  color: var(--jb-red);
+  border: 1px solid var(--jb-red);
+}
+.btn.primary:hover {
+  background: var(--jb-red);
+  color: #fff;
+}
+
+/* Keep Change Region always white */
+.header-actions .change-region {
+  color: #fff !important;
+  font-weight: 600;
+}
+
+/* Add pseudo-classes */
+.main-nav a:hover {
+  color: var(--jb-red);
+  text-decoration: underline;
+}
+.dropdown li a:hover {
+  background: #f9f9f9;
+  color: var(--jb-red);
+}
+
+/* Add pseudo-elements for hero overlay */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 1;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Improve button hover animation */
+.btn {
+  transition: all 0.3s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Responsive navbar fix */
+@media (max-width: 900px) {
+  .main-nav ul {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.menu-header h2 {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.menu-header .order-link {
+  font-size: 1rem;
+  color: #d10000; /* Jollibee red vibe */
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.menu-header .order-link:hover {
+  text-decoration: underline;
+}
+
+
+.embed-map-responsive {
+position: relative;
+text-align: center;
+width: 100%;
+max-width: 900px;
+height: 0;
+padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+margin: 0 auto;
+}
+
+.embed-map-container {
+overflow: hidden;
+background: none !important;
+width: 100%;
+height: 100%;
+position: absolute;
+top: 0;
+left: 0;
+}
+
+.embed-map-frame {
+width: 100% !important;
+height: 100% !important;
+position: absolute;
+top: 0;
+left: 0;
+}
